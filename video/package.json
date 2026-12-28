@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "assets": "python3 make-sound.py && remotion still src/index.ts TalkFrame public/talk-frame.png --frame 359 && remotion still src/index.ts LogoFrame public/logo-frame.png",
-    "render": "npm run assets && remotion render src/index.ts Film out/snap-vanish.mp4 --crf 23",
-    "webp": "node -e \"fs.mkdirSync('out/frames',{recursive:true})\" && remotion ffmpeg -y -i out/snap-vanish.mp4 -r 15 -s 800x450 -q:v 2 out/frames/%04d.jpeg && python3 make-webp.py"
+    "assets": "python3 make-sound.py && remotion still src/index.ts TrailerLogo public/trailer-logo.png",
+    "render": "npm run assets && remotion render src/index.ts Trailer out/snap-vanish.mp4 --crf 21",
+    "webp": "node -e \"fs.mkdirSync('out/frames',{recursive:true})\" && remotion ffmpeg -y -i out/snap-vanish.mp4 -r 15 -s 960x540 -q:v 2 out/frames/%04d.jpeg && python3 make-webp.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.551",
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2"
   }
 }

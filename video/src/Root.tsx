@@ -1,19 +1,18 @@
 import type { FC } from 'react';
 import { Composition, Still } from 'remotion';
-import { Film, Sheet } from './Film';
-import { Logo } from './scenes/Ending';
-import { Talk } from './scenes/Talk';
 import { H, W } from './style';
-import { AT, FPS } from './timing';
+import { CastSheet } from './trailer/CastSheet';
+import { TrailerLogo } from './trailer/Titles';
+import { Trailer } from './trailer/Trailer';
+import { T } from './trailer/when';
 
-const TalkFrame: FC = () => <Sheet><Talk /></Sheet>;
-const LogoFrame: FC = () => <Sheet><Logo /></Sheet>;
+const FPS = 30;
 
-/** The two frames are rendered first, into public/, because the film turns them to dust. */
+/** TrailerLogo is rendered first, into public/, because the trailer builds it out of dust. */
 export const Root: FC = () => (
   <>
-    <Composition id="Film" component={Film} durationInFrames={AT.end} fps={FPS} width={W} height={H} />
-    <Composition id="TalkFrame" component={TalkFrame} durationInFrames={AT.end} fps={FPS} width={W} height={H} />
-    <Still id="LogoFrame" component={LogoFrame} width={W} height={H} />
+    <Composition id="Trailer" component={Trailer} durationInFrames={T.end} fps={FPS} width={W} height={H} />
+    <Still id="TrailerLogo" component={TrailerLogo} width={W} height={H} />
+    <Still id="Cast" component={CastSheet} width={W} height={H} />
   </>
 );

@@ -3,5 +3,4 @@ dist/
 video/out/
 .DS_Store
 video/public/soundtrack.wav
-video/public/talk-frame.png
-video/public/logo-frame.png
+video/public/trailer-logo.png
