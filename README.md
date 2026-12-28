@@ -163,11 +163,11 @@ flowchart LR
 | Part | What happens | Where |
 | --- | --- | --- |
 | Hands | MediaPipe tracks 21 points per hand. | `src/engine` |
-| Snap | Looks for the middle finger dropping quickly from thumb to palm. A blurred snap also needs a click in the sound within 350 ms. | `src/page/snap-detector.ts`, `click-detector.ts` |
+| Snap | Looks for the middle finger dropping quickly from thumb to palm. A blurred snap also needs a click in the sound within 350 ms. | `src/page/gestures/snap-detector.ts`, `src/page/click-detector.ts` |
 | Movie gestures | One detector per gesture. A reader runs them together and picks one, so a fist on its way to one gesture does not set off another. | `src/page/gestures` |
 | Spells | Turns hand positions into flight, shields, butterflies and whips. | `src/page/spells` |
 | Room | MediaPipe separates you from the background. The real room builds up from what is seen around you, and MI-GAN paints the rest. | `src/page/room-keeper.ts`, `src/engine/guard.ts` |
-| Effects | Drawn with WebGL 2 and no extra AI. Detail drops when a machine falls behind. | `src/page/effects`, `quality.ts` |
+| Effects | Drawn with WebGL 2 and no extra AI. Detail drops when a machine falls behind. | `src/page/effects`, `src/page/quality.ts` |
 
 ## Develop
 
