@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="design/snap-vanish.mp4"><img src="design/snap-vanish.webp" width="800" alt="The Snap Vanish film. You left this meeting an hour ago. Your face didn't. Make it official."></a>
+  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/snap-vanish.mp4"><img src="design/snap-vanish.webp" width="800" alt="The Snap Vanish film. You left this meeting an hour ago. Your face didn't. Make it official."></a>
 </p>
 
 <h1 align="center">Snap Vanish</h1>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="design/snap-vanish.mp4">Watch with sound</a> ·
+  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/snap-vanish.mp4">Get the film with sound</a> ·
   <a href="https://github.com/3ncryptor/Snap-Vanish/releases/latest">Download</a> ·
   <a href="#install">Install</a> ·
   <a href="#the-vanishes">Vanishes</a> ·
