@@ -1,0 +1,26 @@
+{
+  "name": "snap-vanish",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "package": "npm run typecheck && npm test && npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/dom-mediacapture-transform": "^0.1.12",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

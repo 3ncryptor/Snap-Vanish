@@ -1,0 +1,150 @@
+:root {
+  color-scheme: dark;
+  --ground: #131314;
+  --raised: #232325;
+  --line: #3a3a3d;
+  --ink: #f5f4f2;
+  --muted: #a09f9d;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { width: 640px; background: var(--ground); color: var(--ink); font: 13px/1.45 system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button { border: 0; font: inherit; color: inherit; cursor: pointer; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+
+/* What the meeting sees, edge to edge at the top and melting into the panel below. */
+.view { position: relative; height: 470px; overflow: hidden; transition: height 260ms var(--ease); }
+.view img, #live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* Two layers: the picture first loses focus, then light. Many small steps, because a plain fade shows a line where it starts. */
+.fade { position: absolute; inset: 24% 0 0; pointer-events: none; transition: top 260ms var(--ease); }
+.fade.is-blur { backdrop-filter: blur(22px) saturate(1.25); mask-image: linear-gradient(to top, #000 30%, rgb(0 0 0 / 0.75) 45%, rgb(0 0 0 / 0.35) 60%, rgb(0 0 0 / 0.1) 76%, transparent 90%); }
+.fade.is-dark { background: linear-gradient(to top, var(--ground) 0%, rgb(19 19 20 / 0.97) 20%, rgb(19 19 20 / 0.88) 33%, rgb(19 19 20 / 0.7) 46%, rgb(19 19 20 / 0.46) 59%, rgb(19 19 20 / 0.24) 72%, rgb(19 19 20 / 0.08) 86%, transparent 100%); }
+#live { opacity: 0; transition: opacity 500ms var(--ease), filter 500ms var(--ease); }
+#live.is-live { opacity: 1; }
+[data-scene="off"] #live { filter: brightness(0.62) saturate(0.6); }
+.view::after { content: ""; position: absolute; inset: 0 0 auto; height: 96px; background: linear-gradient(rgb(0 0 0 / 0.42), transparent); pointer-events: none; }
+h1 { position: absolute; z-index: 1; left: 22px; top: 18px; font-size: 14px; font-weight: 600; text-shadow: 0 1px 8px rgb(0 0 0 / 0.35); }
+
+.switch { position: absolute; z-index: 1; right: 20px; top: 15px; width: 46px; height: 27px; cursor: pointer; }
+.switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.track { display: block; height: 100%; border-radius: 14px; background: rgb(20 20 20 / 0.42); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); backdrop-filter: blur(14px); transition: background-color 220ms var(--ease); pointer-events: none; }
+.track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); transition: transform 220ms var(--ease), background-color 220ms var(--ease); }
+.switch input:checked + .track { background: #fff; }
+.switch input:checked + .track::after { background: #161617; transform: translateX(19px); }
+.switch input:disabled { cursor: default; }
+.switch input:disabled + .track { opacity: 0.5; }
+.switch input:focus-visible + .track { outline: 2px solid #fff; outline-offset: 2px; }
+
+.bar { position: relative; z-index: 1; margin-top: -86px; display: flex; align-items: center; gap: 12px; padding: 0 20px 16px 22px; }
+.words { flex: 1; min-width: 0; }
+#status { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+#hint { margin-top: 2px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#open-settings { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: none; color: var(--muted); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+#open-settings:hover, #open-settings[aria-expanded="true"] { background: var(--raised); color: var(--ink); }
+#open-settings svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+#snap { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 156px; height: 44px; padding: 0 20px; border-radius: 22px; background: var(--ink); color: #161617; font-size: 14px; font-weight: 600; transition: transform 140ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease); }
+#snap:hover { background: #fff; }
+#snap:active { transform: scale(0.97); }
+#snap:disabled { background: var(--raised); color: #858483; cursor: default; transform: none; }
+kbd { font: inherit; font-size: 12px; font-weight: 450; opacity: 0.6; }
+kbd:empty, #snap:disabled kbd { display: none; }
+
+#preview { display: none; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--raised); font-size: 14px; font-weight: 550; transition: background-color 160ms var(--ease); }
+.is-open #preview { display: block; }
+#preview:hover { background: var(--line); }
+#preview:disabled { color: #858483; cursor: default; background: var(--raised); }
+
+/* Every group of choices is a set of radio buttons whose label is what you see. */
+[role="radiogroup"] input { position: absolute; opacity: 0; pointer-events: none; }
+[role="radiogroup"] label { cursor: pointer; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+[role="radiogroup"] label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+#vanishes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 0 14px 14px; }
+#vanishes label { display: flex; flex-direction: column; padding: 8px 8px 9px; border-radius: 12px; color: #c9c8c6; font-weight: 550; white-space: nowrap; }
+#vanishes label:hover { background: rgb(255 255 255 / 0.05); }
+#vanishes label:has(:checked) { background: var(--raised); color: var(--ink); }
+#vanishes small { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+/* The picture gives up height, because Chrome cuts popups off at 600 pixels. */
+.is-open .view { height: 330px; }
+/* A shorter fade while customising, so the effect stays in view. */
+.is-open .fade { top: 46%; }
+#details { padding: 0 22px 18px; }
+.tabs { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; }
+[role="tablist"] { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 17px; background: var(--raised); }
+[role="tab"] { height: 28px; padding: 0 15px; border-radius: 14px; background: none; color: var(--muted); font-weight: 550; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+[role="tab"]:hover { color: var(--ink); }
+[role="tab"][aria-selected="true"] { background: #434346; color: var(--ink); }
+#practice { color: var(--muted); }
+#details[data-tab="gesture"] :is(#surprise, #reset), #details:not([data-tab="gesture"]) #practice { display: none; }
+#surprise, #reset, #change-shortcut { padding: 4px 0; background: none; color: var(--muted); }
+#surprise { color: var(--ink); font-weight: 550; }
+#reset:hover, #change-shortcut:hover { color: var(--ink); }
+
+.panel { height: 158px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.columns.is-motion { grid-template-columns: 1fr 96px; }
+.label { margin-bottom: 9px; }
+.note { margin-bottom: 8px; color: var(--muted); text-wrap: pretty; }
+.sliders { display: grid; gap: 14px; }
+.is-motion .sliders { grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-bottom: 11px; }
+
+/* The how-to: a hand to copy, the same in words, and a meter that follows the user's own hand. */
+.panel.is-gesture { display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+#guide { width: 240px; height: 158px; border-radius: 14px; background: radial-gradient(120% 100% at 50% 20%, #2c2c2f, #1b1b1d); }
+#steps { display: grid; gap: 5px; min-height: 68px; align-content: start; padding: 0; list-style: none; counter-reset: step; }
+#steps li { counter-increment: step; display: flex; gap: 10px; color: var(--muted); transition: color 160ms var(--ease); }
+#steps li::before { content: counter(step); font-variant-numeric: tabular-nums; }
+#steps li.is-now { color: var(--ink); }
+#lessons:not([hidden]) { margin-bottom: 8px; }
+#lessons label { height: 26px; padding: 0 11px; }
+#lessons:not([hidden]) + #steps { gap: 3px; min-height: 63px; }
+#meter { height: 3px; margin: 8px 0 11px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#meter span { display: block; height: 100%; background: var(--ink); transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform 110ms linear, background-color 160ms var(--ease); }
+#meter.is-done span { background: #6fd68f; }
+.gesture-options { display: grid; grid-template-columns: 1fr 138px; gap: 26px; align-items: start; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 15px; height: 15px; accent-color: var(--ink); }
+#change-shortcut { margin-top: 4px; }
+
+.movie-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.palette .dot { display: block; width: 24px; height: 24px; }
+.palette label { border-radius: 50%; }
+.palette label:has(:checked) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sliders.is-movie { grid-template-columns: repeat(3, 1fr); gap: 16px 32px; }
+
+.chips { display: flex; gap: 7px; }
+#presets { margin-bottom: 18px; justify-content: space-between; }
+.chips label { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--raised); color: #c9c8c6; white-space: nowrap; }
+.chips label:hover { background: var(--line); }
+.chips label:has(:checked) { background: var(--ink); color: #161617; }
+.dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18); }
+.dot.is-natural { background: conic-gradient(#d9a282, #6d4a3a, #7f8ea0, #d8c7a8, #d9a282); }
+
+.palette, #colors { display: flex; align-items: center; gap: 9px; }
+.custom { border-radius: 50%; }
+.custom.is-chosen { outline: 2px solid var(--ink); outline-offset: 2px; }
+.custom { width: 24px; height: 24px; overflow: hidden; background: conic-gradient(from 90deg, #ff6b6b, #ffd15c, #6bdc8b, #5cc8ff, #b07cff, #ff6b6b); cursor: pointer; }
+.custom input { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.custom:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.field { display: grid; grid-template-columns: 1fr auto; row-gap: 5px; }
+.field output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.field input { appearance: none; grid-column: 1 / -1; width: 100%; height: 18px; background: none; cursor: pointer; }
+.field input::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(var(--ink) 0 0) 0 / var(--fill, 50%) 100% no-repeat var(--line); }
+.field input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); transition: transform 140ms var(--ease); }
+.field input:active::-webkit-slider-thumb { transform: scale(1.12); }
+
+.pad { display: grid; grid-template-columns: repeat(3, 32px); }
+.pad label { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #858483; }
+.pad label:hover { color: var(--ink); }
+.pad label:has(:checked) { background: var(--ink); color: #161617; }
+.pad svg { width: 14px; height: 14px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

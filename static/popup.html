@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Snap Vanish</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-scene="off">
+  <section class="view">
+    <img src="room.jpg" alt="">
+    <canvas id="live" role="img" aria-label="What the meeting sees"></canvas>
+    <div class="fade is-blur"></div>
+    <div class="fade is-dark"></div>
+    <h1>Snap Vanish</h1>
+    <label class="switch">
+      <span class="visually-hidden">On for this meeting</span>
+      <input id="enabled" type="checkbox" role="switch">
+      <span class="track" aria-hidden="true"></span>
+    </label>
+  </section>
+
+  <form id="settings">
+    <div class="bar">
+      <div class="words">
+        <p id="status" role="status"></p>
+        <p id="hint"></p>
+      </div>
+      <button id="preview" type="button">Preview</button>
+      <button id="open-settings" type="button" aria-expanded="false" aria-controls="details" aria-label="Customise" title="Customise">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h7.5M15.5 6.5H17M3 13.5h1.5M9.5 13.5H17"/><circle cx="13" cy="6.5" r="2.3"/><circle cx="7" cy="13.5" r="2.3"/></svg>
+      </button>
+      <button id="snap" type="button"><span id="snap-label">Vanish</span><kbd id="shortcut"></kbd></button>
+    </div>
+
+    <div id="vanishes" role="radiogroup" aria-label="How to vanish"></div>
+
+    <div id="details" hidden>
+      <div class="tabs">
+        <div role="tablist" aria-label="Settings">
+          <button type="button" role="tab" id="tab-gesture" aria-controls="panel-gesture">Gesture</button>
+          <button type="button" role="tab" id="tab-look" aria-controls="panel-look">Look</button>
+          <button type="button" role="tab" id="tab-motion" aria-controls="panel-motion">Motion</button>
+        </div>
+        <p id="practice">Practice here. The meeting sees none of it.</p>
+        <button id="surprise" type="button">Surprise me</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+
+      <div id="panel-gesture" role="tabpanel" aria-labelledby="tab-gesture" class="panel is-gesture">
+        <canvas id="guide" width="480" height="316" role="img" aria-label="Animation of the gesture"></canvas>
+        <div>
+          <div id="lessons" class="chips" role="radiogroup" aria-label="What to learn" hidden></div>
+          <ol id="steps"></ol>
+          <div id="meter" role="progressbar" aria-label="How far your gesture is" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <div class="gesture-options">
+            <div id="gesture-sliders"></div>
+            <div>
+              <label class="check"><input id="gesture-on" type="checkbox"><span id="gesture-on-label">Works in meetings</span></label>
+              <button id="change-shortcut" type="button">Change shortcut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-look" role="tabpanel" aria-labelledby="tab-look" class="panel">
+        <div id="look-dust">
+          <div id="presets" class="chips" role="radiogroup" aria-label="Ready-made looks"></div>
+          <div class="columns">
+            <div>
+              <p class="label">Colour</p>
+              <div class="palette">
+                <div id="colors" role="radiogroup" aria-label="Dust colour"></div>
+                <label class="custom" title="Choose any colour"><input id="custom-color" type="color" aria-label="Choose any colour"></label>
+              </div>
+            </div>
+            <div id="look-sliders" class="sliders"></div>
+          </div>
+        </div>
+        <div id="look-movies"></div>
+      </div>
+
+      <div id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" class="panel">
+        <div class="columns is-motion">
+          <div>
+            <div id="motion-sliders" class="sliders"></div>
+            <p class="label">Starts from</p>
+            <div id="start" class="chips" role="radiogroup" aria-label="Starts from"></div>
+          </div>
+          <div>
+            <p class="label">Direction</p>
+            <div id="direction" class="pad" role="radiogroup" aria-label="Direction, as others see it"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
