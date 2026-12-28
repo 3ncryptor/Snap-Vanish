@@ -9,5 +9,5 @@ files = sorted(Path("out/frames").glob("*.jp*g"), key=lambda path: int("".join(f
 frames = [Image.open(path).convert("RGB") for path in files]
 ends = [round((i + 1) * FRAME_MS) for i in range(len(frames))]
 durations = [end - start for start, end in zip([0, *ends], ends)]
-frames[0].save("out/snap-vanish.webp", save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=58, method=4)
+frames[0].save("out/snap-vanish.webp", save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=50, method=4)
 print(f"{len(frames)} frames, {Path('out/snap-vanish.webp').stat().st_size / 1e6:.1f} MB")

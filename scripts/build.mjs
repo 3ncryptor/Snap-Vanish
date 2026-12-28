@@ -26,6 +26,7 @@ await Promise.all([
   build({ ...common, format: 'iife', outdir: OUT, entryPoints: entries([['page', 'src/page/main.ts'], ['bridge', 'src/bridge.ts'], ['background', 'src/background.ts']]) }),
   build({ ...common, format: 'esm', outdir: OUT, plugins: [stripTelemetry], entryPoints: entries([['engine', 'src/engine/engine.ts'], ['fill-worker', 'src/engine/fill-worker.ts'], ['popup', 'src/popup/popup.ts']]) }),
   cp('static', OUT, { recursive: true }),
+  cp('LICENSE', `${OUT}/LICENSE`),
   ...['hand_landmarker.task', 'selfie_multiclass.tflite', 'selfie_segmenter.tflite', 'migan.onnx'].map((f) => cp(`models/${f}`, `${OUT}/models/${f}`)),
   ...['vision_wasm_internal.js', 'vision_wasm_internal.wasm'].map((f) => cp(`node_modules/@mediapipe/tasks-vision/wasm/${f}`, `${OUT}/wasm/${f}`)),
   cp('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', `${OUT}/wasm/ort-wasm-simd-threaded.wasm`),

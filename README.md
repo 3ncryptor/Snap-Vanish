@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="design/snap-vanish.mp4"><img src="design/snap-vanish.webp" width="720" alt="Snap Vanish: people leaving a video call as dust, through a portal, in green fire, into the background and by shrinking"></a>
+  <a href="design/snap-vanish.mp4"><img src="design/snap-vanish.webp" width="800" alt="The Snap Vanish film. You left this meeting an hour ago. Your face didn't. Make it official."></a>
 </p>
 
 <h1 align="center">Snap Vanish</h1>
 
 <p align="center">
-  Leave a video call the way they do in the movies.<br>
+  <b>You left this meeting an hour ago. Make it official.</b><br>
   A Chrome extension for Google Meet, Microsoft Teams and Zoom on the web.
 </p>
 
@@ -14,10 +14,12 @@
   <img src="https://img.shields.io/badge/Chrome-116%2B-1c1c1e" alt="Chrome 116 or newer">
   <img src="https://img.shields.io/badge/Manifest-V3-1c1c1e" alt="Manifest V3">
   <img src="https://img.shields.io/badge/AI-runs_in_your_browser-1c1c1e" alt="The AI runs in your browser">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1c1c1e" alt="MIT licence"></a>
 </p>
 
 <p align="center">
-  <a href="design/snap-vanish.mp4">Watch the video</a> ·
+  <a href="design/snap-vanish.mp4">Watch with sound</a> ·
+  <a href="https://github.com/3ncryptor/Snap-Vanish/releases/latest">Download</a> ·
   <a href="#install">Install</a> ·
   <a href="#the-vanishes">Vanishes</a> ·
   <a href="#doctor-stranges-spells">Spells</a> ·
@@ -25,7 +27,9 @@
   <a href="#how-it-works">How it works</a>
 </p>
 
-Make a gesture on camera and you vanish. Everyone else sees an empty room, and your mic goes silent. Make the gesture again and you come back.
+Do you need this? No. Will it make you more productive? Also no.
+
+But make a gesture from a film on camera and you vanish. Everyone else sees an empty room, and your mic goes silent. Make the gesture again and you come back.
 
 The hand tracking, the effects and the AI that fills in the room behind you all run in your browser.
 
@@ -39,31 +43,9 @@ The hand tracking, the effects and the AI that fills in the room behind you all 
 | **Homer Simpson**<br>Into the hedge | Hold up both palms and slowly lean back. Your own room closes over you. |
 | **Ant-Man**<br>Suit shrink | Fold three fingers and hold thumb and finger wide apart. Slowly pinch them shut, and hold. |
 
-**Thanos**
-
-![Thanos: a person turning to dust](design/dust.jpg)
-
-**Doctor Strange**
-
-![Doctor Strange: a ring of sparks opens onto Everest and takes the person with it](design/portal.jpg)
-
-**Harry Potter**
-
-![Harry Potter: green flames, then powder settling in an empty room](design/floo.jpg)
-
-**Homer Simpson**
-
-![Homer Simpson: the room closes over the person](design/hedge.jpg)
-
-**Ant-Man**
-
-![Ant-Man: the person shrinks to a speck](design/shrink.jpg)
-
 ## Doctor Strange's spells
 
 With Doctor Strange chosen, you can also stay in the call and show off. Spells do nothing while another vanish is chosen.
-
-![Flying above the clouds, a glowing shield, butterflies and a fire whip](design/spells.jpg)
 
 | Spell | Gesture |
 | --- | --- |
@@ -74,7 +56,14 @@ With Doctor Strange chosen, you can also stay in the call and show off. Spells d
 
 ## Install
 
-You need Chrome 116 or newer, [Node.js](https://nodejs.org) 22 or newer, and Git.
+You need Chrome 116 or newer.
+
+1. Download `snap-vanish-2.1.0.zip` from the [latest release](https://github.com/3ncryptor/Snap-Vanish/releases/latest) and unzip it somewhere it can stay. Chrome loads the extension from that folder every time.
+2. Open `chrome://extensions`, turn on **Developer mode** (top right), click **Load unpacked** and pick the `snap-vanish` folder.
+3. Click the puzzle icon in the toolbar and pin **Snap Vanish**.
+4. Reload any meeting tab that was already open.
+
+To build it yourself instead, you need [Node.js](https://nodejs.org) 22 or newer. Then load `dist/snap-vanish` as above.
 
 ```bash
 git clone https://github.com/3ncryptor/Snap-Vanish.git
@@ -82,13 +71,6 @@ cd Snap-Vanish
 npm install
 npm run build
 ```
-
-Then load it into Chrome:
-
-1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and pick the `dist/snap-vanish` folder. Keep it where it is, because Chrome loads the extension from there every time.
-3. Click the puzzle icon in the toolbar and pin **Snap Vanish**.
-4. Reload any meeting tab that was already open.
 
 ## Use
 
@@ -99,8 +81,6 @@ Then load it into Chrome:
 5. Close the popup and make the gesture.
 
 **Alt+Shift+S** (Option+Shift+S on a Mac) vanishes and returns without a gesture. If it does nothing, another extension has that shortcut. Choose a new one with **Change shortcut**.
-
-![The popup: ready, a gesture guide, and the looks for Thanos and Doctor Strange](design/popup.png)
 
 Each vanish has its own looks, colours, strengths and timing. **Preview** plays them in the popup only.
 
@@ -189,14 +169,14 @@ npm run test:e2e -- /tmp/snap-feed
 
 The others in `tests/e2e` take the same folder: `controls`, `customise`, `gestures`, `spells` and `practice`. `late-install` needs none.
 
-The video at the top is made with [Remotion](https://www.remotion.dev) from recordings of the extension. Its source is in `video`:
+The film at the top is made with [Remotion](https://www.remotion.dev). The effects on the person are recordings of the extension, and the soundtrack is generated by a script. The [script and shot list](video/SCRIPT.md) and the source are in `video`. You need Python 3, Pillow and NumPy:
 
 ```bash
 cd video
 npm install
-npm run studio   # edit
 npm run render   # out/snap-vanish.mp4
-npm run webp     # out/snap-vanish.webp, needs Pillow
+npm run webp     # out/snap-vanish.webp, from the rendered film
+npm run studio   # edit, after the first render
 ```
 
 ## Credits
@@ -214,11 +194,15 @@ npm run webp     # out/snap-vanish.webp, needs Pillow
 
 | Work | Author | Licence | Used for |
 | --- | --- | --- | --- |
-| [Tattooed woman with laptop](https://commons.wikimedia.org/wiki/File:Tattooed_woman_with_laptop_(Unsplash).jpg) | Brooke Cagle | CC0 | The person in every picture here |
+| [Tattooed woman with laptop](https://commons.wikimedia.org/wiki/File:Tattooed_woman_with_laptop_(Unsplash).jpg) | Brooke Cagle | CC0 | The person in the film |
 | [Snapping fingers](https://commons.wikimedia.org/wiki/File:Snapping_fingers.ogv) | Mx. Granger | CC0 | Filmed snap and hand positions |
 | [6-7 hand gesture 2025](https://commons.wikimedia.org/wiki/File:6-7_hand_gesture_2025.webm) | Buster-Nutt-67 | CC0 | Hand positions |
 | [Finger snap](https://commons.wikimedia.org/wiki/File:Finger_snap.ogv) | akaniji | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Sound and hand positions, taken from the clip |
 | [Alt Finger Snap](https://commons.wikimedia.org/wiki/File:Alt_Finger_Snap.ogv) | Bequw | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Sound and hand positions, taken from the clip |
 | [HandWaveExample](https://commons.wikimedia.org/wiki/File:HandWaveExample.webm) | NMu11er | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Hand positions, taken from the clip |
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The models, libraries, pictures and clips listed above keep their own.
 
 This is a fan project. It has no connection to the films, the characters or their owners.
