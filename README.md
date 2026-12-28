@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/snap-vanish.mp4"><img src="design/snap-vanish.webp" width="100%" alt="The Snap Vanish trailer: a bored intern snaps out of a video call as dust, a mystic, a dragon, wallpaper, a wizard and a hero."></a>
+  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/trailer.mp4"><img src="design/trailer.webp" width="100%" alt="The Snap Vanish trailer: a bored intern snaps out of a video call as dust, a mystic, a dragon, wallpaper, a wizard and a hero."></a>
 </p>
 
 <h1 align="center">Snap Vanish</h1>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/3ncryptor/Snap-Vanish/releases/latest"><img src="https://img.shields.io/badge/Download-f4b52e?style=for-the-badge" alt="Download"></a>
-  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/snap-vanish.mp4"><img src="https://img.shields.io/badge/Get_the_trailer_with_sound-2f6f73?style=for-the-badge" alt="Get the trailer with sound"></a>
+  <a href="https://github.com/3ncryptor/Snap-Vanish/raw/main/design/trailer.mp4"><img src="https://img.shields.io/badge/Get_the_trailer_with_sound-2f6f73?style=for-the-badge" alt="Get the trailer with sound"></a>
 </p>
 
 <p align="center">

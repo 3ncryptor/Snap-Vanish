@@ -10,7 +10,7 @@ DESIGN = Path("../design")
 FRAME_MS = 1000 * 2 / 30  # every second frame of a 30 fps video
 # Name: (width, quality, the parts of the trailer to join). The times are the ones in src/trailer/when.ts.
 LOOPS = {
-    "snap-vanish": (800, 55, ((375, 1200), (1605, 1680))),
+    "trailer": (800, 55, ((375, 1200), (1605, 1680))),
     "clips/dust": (480, 60, ((392, 448),)),
     "clips/portal": (480, 60, ((526, 600),)),
     "clips/fire": (480, 60, ((616, 690),)),
